@@ -1,0 +1,557 @@
+definitions:
+  controller.Avatar:
+    properties:
+      avatarUrl:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      imageUrl:
+        type: string
+      name:
+        type: string
+    type: object
+  controller.ConstantsResponse:
+    properties:
+      name:
+        $ref: '#/definitions/model.ConstantType'
+      value:
+        type: integer
+    type: object
+  controller.GetAvatarsResponse:
+    properties:
+      avatars:
+        items:
+          $ref: '#/definitions/controller.Avatar'
+        type: array
+    type: object
+  controller.GetLeaderboardResponse:
+    properties:
+      leaderboard:
+        items:
+          $ref: '#/definitions/controller.LeaderboardRow'
+        type: array
+      pages:
+        type: integer
+    type: object
+  controller.GetReferralCodeResponse:
+    properties:
+      referralCode:
+        type: string
+    type: object
+  controller.GetRegionsResponse:
+    properties:
+      regions:
+        items:
+          $ref: '#/definitions/controller.Region'
+        type: array
+    type: object
+  controller.LeaderboardRow:
+    properties:
+      avatarUrl:
+        type: string
+      rank:
+        type: integer
+      trophies:
+        type: integer
+      userId:
+        type: integer
+      username:
+        type: string
+      xp:
+        type: integer
+    type: object
+  controller.Region:
+    properties:
+      catch_phrase:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      travel_message:
+        type: string
+    type: object
+  gamestate.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  helper.ErrorResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  model.ConstantType:
+    enum:
+    - minicons_in_lineup
+    - matchmaking_rank_range
+    - min_trophy_gain
+    - trophy_gain_range
+    - trophy_diff_loser
+    - survivor_trophy_range
+    - default_trophy_count
+    - successive_duplicate_match_limit
+    - daily_attack_limit
+    - coin_level_multiplier
+    - coin_base_count
+    - level_up_stat_multiplier_numerator
+    - level_up_stat_multiplier_denominator
+    - is_arena_open
+    - max_minicon_level
+    - max_unlocked_minicons
+    - type_multiplier_numerator
+    - type_multiplier_denominator
+    - initial_free_minicon_count
+    - initial_normal_minicon_count
+    - daily_login_bonus
+    - min_coin_gain
+    - coin_gain_range
+    - coin_bonus_multiplier
+    - coin_bonus_rank_limit
+    - dungeon_daily_limit
+    type: string
+    x-enum-varnames:
+    - MiniconsInLineup
+    - MatchmakingRankRange
+    - MinTrophyGain
+    - TrophyGainRange
+    - TrophyDiffLoser
+    - SurvivorTrophyRange
+    - DefaultTrophyCount
+    - SuccessiveDuplicateMatchLimit
+    - DailyAttackLimit
+    - CoinLevelMultiplier
+    - CoinBaseCount
+    - LevelUpStatMultiplierNumerator
+    - LevelUpStatMultiplierDenominator
+    - IsArenaOpen
+    - MaxMiniconLevel
+    - MaxUnlockedMinicons
+    - TypeMultiplierNumerator
+    - TypeMultiplierDenominator
+    - InitialFreeMiniconCount
+    - InitialNormalMiniconCount
+    - DailyLoginBonus
+    - MinCoinGain
+    - CoinGainRange
+    - CoinBonusMultiplier
+    - CoinBonusRankLimit
+    - DungeonDailyLimit
+  model.Deck:
+    properties:
+      player:
+        $ref: '#/definitions/model.User'
+      playerID:
+        type: integer
+    type: object
+  model.User:
+    properties:
+      avatarId:
+        type: integer
+      coins:
+        type: integer
+      college:
+        type: string
+      contact:
+        type: string
+      email:
+        type: string
+      formFilled:
+        type: boolean
+      id:
+        type: integer
+      lastLogin:
+        type: string
+      name:
+        type: string
+      referralCode:
+        type: string
+      trophies:
+        type: integer
+      username:
+        type: string
+      xp:
+        type: integer
+    type: object
+info:
+  contact: {}
+paths:
+  /api/admin/constants:
+    get:
+      description: Get all Constants
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/controller.ConstantsResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get all Constants
+      tags:
+      - Admin
+    patch:
+      description: Update a constant
+      parameters:
+      - description: Name of the constant
+        enum:
+        - minicons_in_lineup
+        - matchmaking_rank_range
+        - min_trophy_gain
+        - trophy_gain_range
+        - trophy_diff_loser
+        - survivor_trophy_range
+        - default_trophy_count
+        - successive_duplicate_match_limit
+        - daily_attack_limit
+        - coin_level_multiplier
+        - coin_base_count
+        - level_up_stat_multiplier_numerator
+        - level_up_stat_multiplier_denominator
+        - is_arena_open
+        - max_minicon_level
+        - max_unlocked_minicons
+        - type_multiplier_numerator
+        - type_multiplier_denominator
+        - initial_free_minicon_count
+        - initial_normal_minicon_count
+        - daily_login_bonus
+        - min_coin_gain
+        - coin_gain_range
+        - coin_bonus_multiplier
+        - coin_bonus_rank_limit
+        - dungeon_daily_limit
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: New value of the constant
+        in: formData
+        name: newValue
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            type: string
+        "400":
+          description: Error in updating constants
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Update a constant
+      tags:
+      - Admin
+  /api/admin/login:
+    post:
+      description: Admin Login
+      parameters:
+      - description: Username of the admin
+        in: formData
+        name: username
+        required: true
+        type: string
+      - description: Password of the admin
+        in: formData
+        name: password
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            type: string
+        "400":
+          description: Error in updating constants
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      summary: Admin Login
+      tags:
+      - Admin
+  /api/admin/update_leaderboard:
+    patch:
+      description: Update Leaderboard
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Updated Successfully
+          schema:
+            type: string
+        "400":
+          description: Error in updating constants
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Update Leaderboard
+      tags:
+      - Admin
+  /api/admin/verify:
+    get:
+      description: Checks if the admin is logged in
+      responses:
+        "200":
+          description: Success
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Admin Verify
+      tags:
+      - Admin
+  /api/avatars:
+    get:
+      consumes:
+      - application/json
+      description: Get all Avatars
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/controller.GetAvatarsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      summary: Get all Avatars
+      tags:
+      - General
+  /api/decks/addCard:
+    post:
+      description: Adds a card to a deck. If the card already exists, increases its
+        quantity.
+      parameters:
+      - description: Deck ID
+        in: query
+        name: deckId
+        required: true
+        type: string
+      - description: Card ID
+        in: query
+        name: cardId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gamestate.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gamestate.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gamestate.ErrorResponse'
+      summary: Add a card to a deck
+      tags:
+      - Deck
+  /api/decks/all:
+    get:
+      description: Returns all decks with player details
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Deck'
+            type: array
+        "500":
+          description: Internal Server Error
+      summary: Get all decks
+      tags:
+      - Deck
+  /api/decks/removeCard:
+    delete:
+      description: Deletes a card entry from a deck by deckId and cardId
+      parameters:
+      - description: Deck ID
+        in: query
+        name: deckId
+        required: true
+        type: string
+      - description: Card ID
+        in: query
+        name: cardId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gamestate.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gamestate.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gamestate.ErrorResponse'
+      summary: Remove a card from a deck
+      tags:
+      - Deck
+  /api/error:
+    post:
+      description: Log Client Side Error
+      parameters:
+      - description: Client Side Error message
+        in: formData
+        name: message
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            type: string
+        "400":
+          description: Internal Error
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Log Client Side Error
+      tags:
+      - General
+  /api/leaderboard/{page}:
+    get:
+      consumes:
+      - application/json
+      description: Get Leaderboard
+      parameters:
+      - description: Page number
+        in: path
+        name: page
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/controller.GetLeaderboardResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+        "500":
+          description: Internal Error
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      summary: Get Leaderboard
+      tags:
+      - General
+  /api/regions:
+    get:
+      consumes:
+      - application/json
+      description: Get all Regions
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/controller.GetRegionsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      summary: Get all Regions
+      tags:
+      - User
+  /user/profile/update:
+    patch:
+      description: Updates user profile
+      parameters:
+      - description: Intended update
+        enum:
+        - name
+        - college
+        - contact
+        - avatar
+        in: formData
+        name: intendedUpdate
+        required: true
+        type: string
+      - description: New value
+        in: formData
+        name: newValue
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/controller.GetReferralCodeResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+        "403":
+          description: User not found
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/helper.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get user referral code
+      tags:
+      - User
+swagger: "2.0"

@@ -1,0 +1,25 @@
+# Git
+.git
+.gitignore
+
+# Docker
+docker-compose.override.yml
+docker_volumes/
+
+# Go
+bin/
+tmp/
+.air.toml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+
+# Logs
+logs/
+*.log

@@ -1,0 +1,74 @@
+{
+  "DEV": {
+    "AppEnv": "DEV",
+    "Host": "127.0.0.1",
+    "Port": 3000,
+    "AllowedOrigins": "*",
+    "SwaggerURL": "docs",
+    "Log": {
+      "FileName": "./logs/dev_server.log",
+      "MaxSize": 50,
+      "Level": "DEBUG"
+    },
+    "Discord": {
+      "CriticalWebhookURL": "",
+      "ErrorWebhookURL": "",
+      "WarningWebhookURL": "",
+      "BlockAutomated": false
+    },
+    "Db": {
+      "Name": "arcadia_26",
+      "Username": "",
+      "Password": "",
+      "Port": 3306,
+      "Host": "127.0.0.1",
+      "LogFile": "./logs/dev_db.log"
+    },
+    "Auth": {
+      "OAuth2Key": "",
+      "OAuth2Secret": "",
+      "RedirectURL": "http://localhost:8000/auth-callback.html",
+      "TokenHourLifeSpan": "5",
+      "JWTSecret": "secret",
+      "AdminHeader": ""
+    },
+    "IPRateLimit": 1000,
+    "UserRateLimit": 1000
+  },
+  "DOCKER": {
+    "AppEnv": "DOCKER",
+    "Host": "0.0.0.0",
+    "Port": 3000,
+    "AllowedOrigins": "*",
+    "SwaggerURL": "docs",
+    "Log": {
+      "FileName": "./logs/docker_server.log",
+      "MaxSize": 50,
+      "Level": "INFO"
+    },
+    "Discord": {
+      "CriticalWebhookURL": "",
+      "ErrorWebhookURL": "",
+      "WarningWebhookURL": "",
+      "BlockAutomated": false
+    },
+    "Db": {
+      "Name": "arcadia_26",
+      "Username": "root",
+      "Password": "password",
+      "Port": 3306,
+      "Host": "db",
+      "LogFile": "./logs/docker_db.log"
+    },
+    "Auth": {
+      "OAuth2Key": "",
+      "OAuth2Secret": "",
+      "RedirectURL": "http://localhost:8000/auth-callback.html",
+      "TokenHourLifeSpan": "5",
+      "JWTSecret": "secret",
+      "AdminHeader": ""
+    },
+    "IPRateLimit": 10,
+    "UserRateLimit": 3
+  }
+}

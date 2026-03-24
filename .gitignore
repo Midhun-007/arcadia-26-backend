@@ -1,0 +1,17 @@
+*.log
+.env
+config.json
+.vscode
+.idea
+arcadia_server
+arcadia-backend
+
+docker_volumes/
+mysql_dumps/
+logs/
+.githooks/
+*.DS_Store
+.DS_Store
+node_modules/
+
+test/
